@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIMABLE TECH Digital Academy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172554}
+header{background:#071b3a;color:white;padding:20px;text-align:center}
+header h1{color:#38bdf8;margin:5px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:15px;background:#102b50}
+button{border:0;padding:12px 18px;border-radius:8px;background:#0284c7;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#0369a1}
+nav button{background:#1e40af}
+section{display:none;padding:30px 18px;text-align:center;max-width:950px;margin:auto}
+#home{display:block}
+.hero{background:#0c2347;color:white;padding:45px 20px;border-radius:15px}
+.hero h2{font-size:30px;color:#38bdf8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:25px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0001}
+.card h3{color:#0284c7}
+.lesson{background:white;padding:25px;border-radius:12px;margin-top:20px}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #aaa;border-radius:7px}
+footer{text-align:center;background:#071b3a;color:white;padding:20px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AIMABLE TECH</h1>
+<p>Digital Academy | Learn • Create • Innovate</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('courses')">Courses</button>
+<button onclick="show('about')">About</button>
+<button onclick="show('contact')">Contact</button>
+</nav>
+
+<section id="home">
+<div class="hero">
+<h2>Welcome to AIMABLE TECH</h2>
+<p>Learn technology, build websites and create your future.</p>
+<button onclick="show('courses')">Begin Learning</button>
+</div>
+<h2>Start Your Technology Journey</h2>
+<div class="cards">
+<div class="card"><h3>Computer Basics</h3><p>Understand computers and technology.</p></div>
+<div class="card"><h3>Web Development</h3><p>Learn HTML, CSS and JavaScript.</p></div>
+<div class="card"><h3>Programming</h3><p>Start learning Python and coding.</p></div>
+</div>
+</section>
+
+<section id="courses">
+<h2>Our Courses</h2>
+<p>Choose a course to start learning.</p>
+<div class="cards">
+<div class="card">
+<h3>Computer Basics</h3>
+<p>Introduction to computers.</p>
+<button onclick="lesson('computer')">Start Course</button>
+</div>
+<div class="card">
+<h3>HTML</h3>
+<p>Learn how to create websites.</p>
+<button onclick="lesson('html')">Start Course</button>
+</div>
+<div class="card">
+<h3>CSS</h3>
+<p>Learn website design and styling.</p>
+<button onclick="lesson('css')">Start Course</button>
+</div>
+<div class="card">
+<h3>JavaScript</h3>
+<p>Make websites interactive.</p>
+<button onclick="lesson('js')">Start Course</button>
+</div>
+<div class="card">
+<h3>Python</h3>
+<p>Learn programming fundamentals.</p>
+<button onclick="lesson('python')">Start Course</button>
+</div>
+</div>
+<div id="lesson-area"></div>
+</section>
+
+<section id="about">
+<h2>About AIMABLE TECH</h2>
+<p>AIMABLE TECH Digital Academy is a learning platform designed to help students and beginners develop digital skills.</p>
+<p>Our mission is to make technology education accessible to everyone in Rwanda and worldwide.</p>
+<h3>Our Vision</h3>
+<p>Helping people learn, innovate and build a better digital future.</p>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<p>Have a question? Send us a message.</p>
+<form onsubmit="sendMessage(event)">
+<input id="name" placeholder="Your name" required>
+<input id="email" type="email" placeholder="Your email" required>
+<textarea id="message" placeholder="Your message" required></textarea>
+<button type="submit">Submit Message</button>
+</form>
+<p id="response"></p>
+</section>
+
+<footer>
+<h3>AIMABLE TECH Digital Academy</h3>
+<p>Learn Today. Build Tomorrow.</p>
+<p>© 2026 AIMABLE TECH</p>
+</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.style.display='none');
+document.getElementById(id).style.display='block';
+window.scrollTo(0,0);
+}
+
+function lesson(type){
+const lessons={
+computer:['Computer Basics','A computer is an electronic device that receives, processes and stores data.','Exercise: Name three parts of a computer.'],
+html:['HTML Lesson 1','HTML stands for HyperText Markup Language. It is used to structure web pages.','Exercise: Create a heading using the h1 tag.'],
+css:['CSS Lesson 1','CSS stands for Cascading Style Sheets. It is used to style websites.','Exercise: Change the background colour of a page.'],
+js:['JavaScript Lesson 1','JavaScript makes websites interactive.','Exercise: Create an alert using JavaScript.'],
+python:['Python Lesson 1','Python is a programming language used to build software and applications.','Exercise: Write print("Hello World").']
+};
+let l=lessons[type];
+document.getElementById('lesson-area').innerHTML=
+'<div class="lesson"><h2>'+l[0]+'</h2><p>'+l[1]+'</p><h3>'+l[2]+'</h3><button onclick="show(\\'courses\\')">Back to Courses</button></div>';
+document.getElementById('lesson-area').scrollIntoView({behavior:'smooth'});
+}
+
+function sendMessage(e){
+e.preventDefault();
+document.getElementById('response').textContent='Thank you! Your message has been entered.';
+}
+</script>
+</body>
+</html>
+
